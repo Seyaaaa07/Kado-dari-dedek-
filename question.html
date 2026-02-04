@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{blueDark:'#0B1220',blueMain:'#2563EB',blueSoft:'#93C5FD'}}}}
+</script>
+
+<style>
+.card-premium{
+  background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.22));
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
+}
+.card-premium::before{
+  content:"";
+  position:absolute; inset:-2px;
+  background: linear-gradient(90deg, rgba(37,99,235,0.55), rgba(147,197,253,0.45), rgba(255,255,255,0));
+  animation: borderGlow 3.5s linear infinite;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+@keyframes borderGlow{0%{transform:translateX(-50%);}50%{transform:translateX(50%);}100%{transform:translateX(-50%);}}
+@keyframes fadeIn {from{opacity:0; transform: translateY(10px);} to{opacity:1; transform: translateY(0);} }
+.fadeIn{ animation: fadeIn .9s ease forwards; }
+
+.btn{
+  cursor:pointer;
+  user-select:none;
+  transition: transform .2s ease, width .2s ease, height .2s ease;
+}
+
+.btn-small{
+  transform: scale(0.75);
+  opacity: 0.7;
+}
+
+.btn-big{
+  transform: scale(1.15);
+}
+</style>
+</head>
+
+<body class="min-h-screen bg-blueDark text-blueDark">
+<div class="fixed inset-0 -z-10 overflow-hidden">
+  <div class="absolute w-64 h-64 bg-blueSoft rounded-full blur-3xl opacity-35 -top-24 -left-24"></div>
+  <div class="absolute w-72 h-72 bg-blueMain rounded-full blur-3xl opacity-28 top-1/3 -right-32"></div>
+  <div class="absolute w-80 h-80 bg-sky-400 rounded-full blur-3xl opacity-18 bottom-0 left-1/4"></div>
+</div>
+
+<div class="min-h-screen flex items-center justify-center px-4">
+  <div class="card-premium w-full max-w-md p-6 fadeIn">
+    <h2 class="text-white font-extrabold text-center text-2xl mb-2">Dedek mau nanyaaa</h2>
+    <p class="text-center text-white/80 mb-5">Mass sayangg tidaa samaa dedekk??</p>
+
+    <div class="grid gap-4">
+      <button id="btnYes"
+        class="btn w-full py-3 rounded-full font-bold text-white bg-blueMain shadow-lg">
+        Iya, sayang bangettttttttttt 🤍💐
+      </button>
+
+      <button id="btnNo"
+        class="btn w-full py-3 rounded-full font-bold text-blueMain bg-white/20 border border-white/20 shadow-lg">
+        Nggak sayang 😅
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const btnYes = document.getElementById("btnYes");
+const btnNo = document.getElementById("btnNo");
+
+let noClicks = 0;
+
+btnYes.addEventListener("click", function(){
+  location.href = "suprise.html";
+});
+
+btnNo.addEventListener("click", function(){
+  noClicks++;
+
+  // tombol "ngga sayang" makin kecil
+  btnNo.classList.add("btn-small");
+  btnNo.style.transform = `scale(${1 - noClicks * 0.1})`;
+  btnNo.style.opacity = `${1 - noClicks * 0.15}`;
+
+  // tombol "sayang banget" makin besar
+  btnYes.classList.add("btn-big");
+  btnYes.style.transform = `scale(${1 + noClicks * 0.08})`;
+
+  // kalau sudah klik 4 kali, tombol "ngga sayang" hilang
+  if(noClicks >= 4){
+    btnNo.style.display = "none";
+  }
+});
+</script>
+</body>
+</html>

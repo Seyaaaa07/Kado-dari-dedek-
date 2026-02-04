@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalender</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{blueDark:'#0B1220',blueMain:'#2563EB',blueSoft:'#93C5FD'}}}}
+</script>
+
+<style>
+.card-premium{
+  background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.22));
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
+}
+.card-premium::before{
+  content:"";
+  position:absolute; inset:-2px;
+  background: linear-gradient(90deg, rgba(37,99,235,0.55), rgba(147,197,253,0.45), rgba(255,255,255,0));
+  animation: borderGlow 3.5s linear infinite;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+@keyframes borderGlow{0%{transform:translateX(-50%);}50%{transform:translateX(50%);}100%{transform:translateX(-50%);}}
+@keyframes fadeIn {from{opacity:0; transform: translateY(10px);} to{opacity:1; transform: translateY(0);} }
+.fadeIn{ animation: fadeIn .9s ease forwards; }
+
+@keyframes pulseSlow {0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.pulseSlow{ animation: pulseSlow 2.5s ease-in-out infinite; }
+
+@keyframes float {0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);}}
+.float{ animation: float 3s ease-in-out infinite; }
+
+</style>
+</head>
+
+<body class="min-h-screen bg-blueDark text-blueDark">
+<div class="fixed inset-0 -z-10 overflow-hidden">
+  <div class="absolute w-64 h-64 bg-blueSoft rounded-full blur-3xl opacity-35 -top-24 -left-24"></div>
+  <div class="absolute w-72 h-72 bg-blueMain rounded-full blur-3xl opacity-28 top-1/3 -right-32"></div>
+  <div class="absolute w-80 h-80 bg-sky-400 rounded-full blur-3xl opacity-18 bottom-0 left-1/4"></div>
+</div>
+
+<div class="min-h-screen flex items-center justify-center px-4">
+  <div class="card-premium w-full max-w-md p-6 fadeIn">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-white font-extrabold text-xl">Februari 2026</h2>
+      <span class="text-white/70 text-sm">Spesial 🎂</span>
+    </div>
+<img src="aset/gif/calendar.gif"
+       class="w-28 h-28"
+       loading="lazy">
+    <div class="grid grid-cols-7 text-center text-xs font-semibold text-white/80 mb-2">
+      <div>Min</div><div>Sen</div><div>Sel</div>
+      <div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+    </div>
+
+    <div id="calendarGrid" class="grid grid-cols-7 gap-2 text-center text-sm"></div>
+
+    <button onclick="location.href='gallery.html'"
+      class="w-full mt-5 py-3 rounded-full font-bold text-white bg-blueMain shadow-lg active:scale-95 transition">
+      Lanjut
+    </button>
+  </div>
+</div>
+
+<script>
+const calendarGrid = document.getElementById('calendarGrid');
+
+function buildCalendar(){
+  // Februari 2026 mulai hari Minggu (index 0)
+  const startDay = 0;
+  const totalDays = 28;
+
+  // kosongkan
+  calendarGrid.innerHTML = "";
+
+  // tambahkan kotak kosong
+  for(let i=0; i<startDay; i++){
+    const empty = document.createElement("div");
+    calendarGrid.appendChild(empty);
+  }
+
+  // isi tanggal
+  for(let d=1; d<=totalDays; d++){
+    const day = document.createElement("div");
+    day.className = "py-2 rounded-xl bg-white/10 text-white font-semibold";
+    day.textContent = d;
+
+    // tanggal 7 animasi
+    if(d === 7){
+      day.className = "py-2 rounded-xl bg-blueMain text-white font-bold shadow-lg animate-pulseSlow animate-float cursor-pointer";
+      day.innerHTML = "7 🎂";
+      day.onclick = () => location.href='birthday.html';
+    }
+
+    calendarGrid.appendChild(day);
+  }
+}
+
+buildCalendar();
+</script>
+
+</body>
+</html>
